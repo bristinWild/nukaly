@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nukaly team assessment</title>
+<meta name="claude:search" content="Clickable preview of a free AI assessment for a company. A founder guesses how the team uses AI, each team member plays a short round of questions and situation cards, and the founder reads a diagnosis built from the answers. Dark page with thin line drawings and a tower whose windows light up as people finish. A team AI audit, survey or quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <svg class="logo" viewBox="0 0 72 72" role="img" aria-label="Nukaly"><path d="M8 56V8H36A20 20 0 0 1 56 28V56H44V28A8 8 0 0 0 36 20H20V56Z" fill="currentColor"/><path class="data" d="M25 42H39V56H25Z"/></svg>
+  <nav aria-label="Parts of the preview">
+    <a href="#founder">Founder</a><a href="#team">Team</a><a href="#diagnosis">Diagnosis</a><a href="#rules">Rule sheet</a>
+  </nav>
+  <p>Preview. Nothing you tap is saved or sent.</p>
+</header>
+<main id="main">
+  <section id="stage" aria-live="off"></section>
+  <aside id="side"><div class="figure" id="figure"><p id="lit"></p><div id="draw" data-hairline="stack" role="img" aria-label="A tower of four floors. Its windows light up as people finish."></div></div></aside>
+</main>
+<article id="report" hidden></article>
+<script type="module" src="app.js"></script>
+</body>
+</html>

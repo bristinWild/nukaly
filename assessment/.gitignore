@@ -1,0 +1,5 @@
+node_modules/
+outbox/
+*.db
+*.db-*
+.env

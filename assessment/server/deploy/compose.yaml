@@ -1,0 +1,16 @@
+# The website and the assessment on one small server.
+services:
+  assessment:
+    build: {context: ../.., dockerfile: server/Dockerfile}
+    env_file: .env
+    volumes: ["data:/data"]
+    restart: unless-stopped
+  web:
+    image: caddy:2
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv:ro
+      - certs:/data
+    restart: unless-stopped
+volumes: {data: {}, certs: {}}

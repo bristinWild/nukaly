@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "nukaly-website",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "/Users/bristinborah/nukaly/website", "run", "dev", "--", "--port", "5173", "--strictPort"],
+      "port": 5173
+    },
+    {
+      "name": "nukaly-assessment",
+      "runtimeExecutable": "env",
+      "runtimeArgs": ["WEBSITE=http://localhost:5173", "PORT=8080", "npm", "--prefix", "/Users/bristinborah/nukaly/assessment/server", "run", "dev"],
+      "port": 8080
+    }
+  ]
+}

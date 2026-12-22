@@ -1,0 +1,12 @@
+# HTTPS is automatic. No access log on purpose: it would record who opened a team link.
+getnukaly.com {
+	root * /srv
+	encode zstd gzip
+	file_server
+}
+www.getnukaly.com {
+	redir https://getnukaly.com{uri} permanent
+}
+check.getnukaly.com {
+	reverse_proxy assessment:8080
+}

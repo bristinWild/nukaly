@@ -1,0 +1,8 @@
+{
+  "name": "nukaly-assessment",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22.13"},
+  "scripts": {"start": "node server.js", "dev": "DEV=1 node server.js", "test": "node --test"},
+  "dependencies": {"nodemailer": "^10.6.10"}
+}

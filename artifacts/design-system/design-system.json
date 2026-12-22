@@ -1,0 +1,77 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-21T20:50:56Z"
+ },
+ "title": "Nukaly",
+ "namespace": "Nukaly",
+ "libraries": [],
+ "sections": {},
+ "groups": [
+  "Logos"
+ ],
+ "assetGroups": {
+  "Logos": {
+   "name": "Logos",
+   "tile": "l",
+   "order": [
+    "nukaly-lockup-ink.svg",
+    "nukaly-lockup-light.svg",
+    "nukaly-mark-ink.svg",
+    "nukaly-mark-light.svg",
+    "nukaly-avatar.svg",
+    "nukaly-avatar-dark.svg"
+   ],
+   "files": {
+    "nukaly-lockup-ink.svg": {
+     "name": "nukaly-lockup-ink.svg",
+     "blob": "8a80842e6b7b371089b244f413aa9231",
+     "size": 1952,
+     "type": "image/svg+xml"
+    },
+    "nukaly-lockup-light.svg": {
+     "name": "nukaly-lockup-light.svg",
+     "blob": "61794c69fe05a8fd9a98b2eaa14a1d59",
+     "size": 1952,
+     "type": "image/svg+xml"
+    },
+    "nukaly-mark-ink.svg": {
+     "name": "nukaly-mark-ink.svg",
+     "blob": "09704a2465a58b10bb5274f8f188ce8f",
+     "size": 263,
+     "type": "image/svg+xml"
+    },
+    "nukaly-mark-light.svg": {
+     "name": "nukaly-mark-light.svg",
+     "blob": "5732d82417e9f39c48c4139e25ec5c4d",
+     "size": 263,
+     "type": "image/svg+xml"
+    },
+    "nukaly-avatar.svg": {
+     "name": "nukaly-avatar.svg",
+     "blob": "f619fba4ab6435ecd7a4e04ec40e719b",
+     "size": 367,
+     "type": "image/svg+xml"
+    },
+    "nukaly-avatar-dark.svg": {
+     "name": "nukaly-avatar-dark.svg",
+     "blob": "131d06788f0267b1fe45d207b1c68383",
+     "size": 367,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "sections": []
+ },
+ "lastChange": {
+  "by": "bristin",
+  "at": "2026-12-21T21:37:54Z",
+  "via": "Claude",
+  "note": "Clearer Connect line"
+ }
+}
