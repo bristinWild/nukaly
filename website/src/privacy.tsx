@@ -5,6 +5,7 @@ import {Section} from '@astryxdesign/core/Section';
 import {Text} from '@astryxdesign/core/Text';
 import {Footer} from './Footer';
 import {Logo} from './Logo';
+import {contact} from './content';
 import {mount} from './mount';
 
 /** Keep this in step with assessment/server/README.md, "What is kept, and for how long". */
@@ -63,7 +64,7 @@ function Privacy() {
               <Heading level={2} className="big">Your choices</Heading>
               <Text as="p" display="block" color="secondary">
                 You can ask what we have about you, have it corrected or deleted, or tell us to stop using it. Write to{' '}
-                <Link href="mailto:support@getnukaly.com" color="primary" hasUnderline>support@getnukaly.com</Link>. You can also complain to
+                <Link href={`mailto:${contact}`} color="primary" hasUnderline>{contact}</Link>. You can also complain to
                 the data protection authority in your country.
               </Text>
               <Text as="p" display="block" color="secondary">Last changed on 24 December 2026.</Text>

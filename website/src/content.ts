@@ -9,11 +9,7 @@ export const links = {
   privacy: './privacy.html',
 };
 
-export const contacts = [
-  ['General questions', 'hello@getnukaly.com'],
-  ['Help with your diagnosis', 'support@getnukaly.com'],
-  ['Write to the founder', 'bristin@getnukaly.com'],
-];
+export const contact = 'hello@getnukaly.com';
 
 export const layers = [
   {
