@@ -7,6 +7,7 @@ import {Section} from '@astryxdesign/core/Section';
 import {Table} from '@astryxdesign/core/Table';
 import {Text} from '@astryxdesign/core/Text';
 import {Diagnosis} from './Diagnosis';
+import {Footer} from './Footer';
 import {Logo} from './Logo';
 import {Figure} from './Figure';
 import stack from './figure/stack.js';
@@ -139,6 +140,9 @@ export function App() {
 
         <Section variant="transparent" padding={0} className="band" id="layers">
           <TwoTone first="Data leaks in four places." second="We build all four on your side." />
+          <Text as="p" display="block" color="secondary" className="aside">
+            These are the four areas we take care of, not products to buy. What you need depends on your diagnosis.
+          </Text>
           <div className="layers">
             <div className="layers-head" aria-hidden="true"><span /><Text type="supporting">The usual way</Text><Text type="supporting">With Nukaly</Text></div>
             {layers.map((l) => (
@@ -189,9 +193,7 @@ export function App() {
 
         <FreeDiagnosis />
       </main>
-      <footer className="foot">
-        <Logo />
-      </footer>
+      <Footer />
     </>
   );
 }

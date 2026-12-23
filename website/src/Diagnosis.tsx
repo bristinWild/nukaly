@@ -2,6 +2,7 @@ import {useState, type FormEvent} from 'react';
 import {Button} from '@astryxdesign/core/Button';
 import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog';
 import {FormLayout} from '@astryxdesign/core/FormLayout';
+import {Link} from '@astryxdesign/core/Link';
 import {Text} from '@astryxdesign/core/Text';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import {links} from './content';
@@ -94,6 +95,9 @@ export function Diagnosis({isOpen, onOpenChange}: Props) {
             <TextInput label="Job title" autoComplete="organization-title" placeholder="For example, Founder" {...field('title')} />
           </FormLayout>
           <Button type="submit" variant="primary" label="Generate assessment link" isLoading={busy} />
+          <Text as="p" display="block" color="secondary">
+            We use your details only for this diagnosis. <Link href={links.privacy} color="primary" hasUnderline target="_blank">Read how we handle data</Link>
+          </Text>
           <Text as="p" display="block" role="status" className="form-note">{note}</Text>
         </form>
       )}

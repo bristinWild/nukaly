@@ -1,28 +1,32 @@
 # Domain settings for getnukaly.com
 
-Zoho Mail is the inbox. Brevo sends the assessment emails. Both work on the same domain because each signs with its own key, and only Zoho receives.
+The domain and the mailboxes are at GoDaddy. The website and the assessment run on one server. Only three records need to change.
 
-Copy every value marked "from Zoho" or "from Brevo" from that account. They differ by account and region.
+## Point the domain at the server
+
+In GoDaddy, open the domain's DNS page.
 
 | Type | Name | Value | For |
 | --- | --- | --- | --- |
-| A | `@`, `www`, `check` | the server's IP address | website and assessment |
-| TXT | `@` | verification code from Zoho | proves you own the domain |
-| MX (three) | `@` | mail servers from Zoho, such as `mx.zoho.com` | receiving mail |
-| TXT | `@` | SPF line from Zoho, such as `v=spf1 include:zohomail.com -all` | sending from Zoho |
-| TXT | name from Zoho, such as `zoho._domainkey` | key from Zoho | signs mail from Zoho |
-| TXT | `@` | Brevo code from Brevo | proves you own the domain |
-| CNAME (two) | DKIM names from Brevo | values from Brevo | signs the assessment emails |
-| TXT | `_dmarc` | `v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com` | tells inboxes how to treat fakes |
+| A | `@` | the server's IP address | website |
+| CNAME | `www` | `getnukaly.com` (already there) | website |
+| A | `check` | the server's IP address | assessment |
 
-Rules that keep them working together:
+- Remove the old A records on `@`, and any forwarding or GoDaddy website on the domain. Otherwise some visitors still land there.
+- **Leave every mail record alone:** the MX records, the TXT line that starts with `v=spf1`, `_dmarc`, and any DKIM record. Changing them can stop email.
 
-- One SPF line only, the one from Zoho. Brevo doesn't need SPF or MX records.
-- One DMARC line only.
-- Don't switch on Cloudflare Email Routing. It would take over the MX records from Zoho.
-- In Cloudflare, set the two Brevo CNAMEs to "DNS only" (grey cloud). Do the same for the three A records, so visitors reach the server directly.
-- In Brevo, choose the manual setup, so it doesn't replace records.
+## Sending the assessment emails
 
-Addresses: `bristin@` is the inbox. `hello@` is the sender of the assessment emails; make it a second Zoho user, so mail sent straight to it isn't lost. Founders' replies go to `REVIEW_EMAIL`.
+Try the mailbox first, because it needs no new account.
 
-Test before going live: send from Zoho to a Gmail address and back, then play one assessment round. In Gmail, "Show original" should say PASS for DKIM and DMARC on both kinds of email. After a few weeks without trouble, change `p=none` to `p=quarantine`.
+**1. From the `hello@` mailbox.** Copy the outgoing (SMTP) server and port from the mailbox's own settings, then fill in `SMTP_URL`. Write special characters in the password in coded form, such as `%40` for `@`. If the plan doesn't allow other programs to send, use the second way.
+
+**2. From Brevo, or another sending service.** Add only the records it uses to sign mail (DKIM) and to prove the domain is yours. Choose the manual setup, so it doesn't replace records. The domain's DMARC rule is `p=quarantine`, so mail that isn't signed for getnukaly.com goes to spam. Don't add a second SPF or DMARC line.
+
+`hello@` is the sender. Founders' replies go to `REVIEW_EMAIL`.
+
+## Test before going live
+
+1. Open `https://getnukaly.com`, `https://www.getnukaly.com` and `https://check.getnukaly.com/health`.
+2. Send an email from each mailbox to a Gmail address and back, to check that nothing broke.
+3. Play one assessment round. In Gmail, "Show original" should say PASS for DKIM and DMARC.

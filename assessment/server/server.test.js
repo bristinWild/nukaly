@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createApp, domain} from './server.js';
 import {sample} from '../diagnose.js';
-import {reportHTML} from '../report.js';
+import {reportHTML, reviewBar} from '../report.js';
 import {sheetHTML} from '../sheet.js';
 
 const HOUR = 3600e3;
@@ -56,6 +56,14 @@ test('a held diagnosis waits', async (t) => {
   await k.call(`review/${tok(linkIn(k.box.at(-1)))}`, {action: 'hold'});
   k.clock.t += 48 * HOUR; await k.app.sweep();
   assert.equal((await k.call(`founder/${f}`)).body.report, null);
+});
+
+test('the review page offers only what can still be done', () => {
+  const view = {report: {company: 'acme.com'}, who: 'Dana, Founder', auto: Date.parse('2026-12-23T10:00:00Z')};
+  const waiting = reviewBar({...view, state: 'waiting'}), held = reviewBar({...view, state: 'held', auto: 0}), sent = reviewBar({...view, state: 'sent'});
+  assert.match(waiting, /Goes out by itself/); assert.match(waiting, /data-v="send"/); assert.match(waiting, /data-v="hold"/);
+  assert.doesNotMatch(held, /by itself|data-v="hold"/); assert.match(held, /data-v="send"/);
+  assert.match(sent, /Sent to the founder\./); assert.doesNotMatch(sent, /by itself|<button/);
 });
 
 test('failed emails are retried and lose nothing', async (t) => {
