@@ -1,7 +1,7 @@
 /** The three emails. Change the words here. */
 import {esc, headline} from '../report.js';
 
-const shell = (body) => `<!doctype html><html lang="en"><body style="margin:0;background:#d0d1cb;padding:28px 14px;font:16px/1.5 'Helvetica Neue',Arial,sans-serif;color:#1c1c1a"><div style="max-width:560px;margin:0 auto;background:#fbfbf9;padding:32px 28px">${body}<p style="margin:32px 0 0;border-top:1px solid #a3a49d;padding-top:16px;font-size:14px;color:#52534c">Nukaly. Private automation. Under your roof.</p></div></body></html>`;
+const shell = (body) => `<!doctype html><html lang="en"><body style="margin:0;background:#d0d1cb;padding:28px 14px;font:16px/1.5 'Helvetica Neue',Arial,sans-serif;color:#1c1c1a"><div style="max-width:560px;margin:0 auto;background:#fbfbf9;padding:32px 28px">${body}<p style="margin:32px 0 0;border-top:1px solid #a3a49d;padding-top:16px;font-size:14px;color:#52534c">Nukaly. Private automation. Under your roof.<br>Need help? <a href="mailto:hello@getnukaly.com" style="color:#52534c">hello@getnukaly.com</a></p></div></body></html>`;
 const h = (t) => `<h1 style="margin:0 0 14px;font-size:27px;line-height:1.15;font-weight:500">${esc(t)}</h1>`;
 const p = (t) => `<p style="margin:0 0 16px">${esc(t)}</p>`;
 const button = (link, t) => `<p style="margin:24px 0"><a href="${esc(link)}" style="display:inline-block;background:#1c1c1a;color:#fbfbf9;padding:14px 20px;text-decoration:none">${esc(t)}</a></p>`;

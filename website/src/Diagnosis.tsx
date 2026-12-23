@@ -2,9 +2,10 @@ import {useState, type FormEvent} from 'react';
 import {Button} from '@astryxdesign/core/Button';
 import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog';
 import {FormLayout} from '@astryxdesign/core/FormLayout';
+import {Link} from '@astryxdesign/core/Link';
 import {Text} from '@astryxdesign/core/Text';
 import {TextInput} from '@astryxdesign/core/TextInput';
-import {links} from './content';
+import {contact, links} from './content';
 
 type Field = 'name' | 'email' | 'website' | 'title';
 const EMPTY: Record<Field, string> = {name: '', email: '', website: '', title: ''};
@@ -69,6 +70,17 @@ export function Diagnosis({isOpen, onOpenChange}: Props) {
     setBusy(false);
   }
 
+  // The website is online before the assessment is: say so before anyone types their details.
+  if (preview && import.meta.env.PROD) return (
+    <Dialog isOpen={isOpen} onOpenChange={onOpenChange} purpose="info" width={520} maxHeight="92dvh" padding={6} className="diagnosis">
+      <div className="diagnosis-body">
+        <DialogHeader title="The free diagnosis opens soon" onOpenChange={onOpenChange} subtitle="We’re doing the last checks." />
+        <Text as="p" display="block" color="secondary">Would you like to be one of the first? Send us a short email with your company’s name, and we’ll write back when it opens.</Text>
+        <div className="actions"><Button variant="primary" label={`Email ${contact}`} href={`mailto:${contact}?subject=Free%20AI%20diagnosis`} /></div>
+      </div>
+    </Dialog>
+  );
+
   return (
     <Dialog isOpen={isOpen} onOpenChange={onOpenChange} purpose="form" width={520} maxHeight="92dvh" padding={6} className="diagnosis">
       {link ? (
@@ -94,6 +106,9 @@ export function Diagnosis({isOpen, onOpenChange}: Props) {
             <TextInput label="Job title" autoComplete="organization-title" placeholder="For example, Founder" {...field('title')} />
           </FormLayout>
           <Button type="submit" variant="primary" label="Generate assessment link" isLoading={busy} />
+          <Text as="p" display="block" color="secondary">
+            We use your details only for this diagnosis. <Link href={links.privacy} color="primary" hasUnderline target="_blank">Read how we handle data</Link>
+          </Text>
           <Text as="p" display="block" role="status" className="form-note">{note}</Text>
         </form>
       )}

@@ -61,7 +61,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;background:var(--ink)
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px}.three button{text-align:center;padding-inline:8px}
 .verdict{min-height:54px;max-width:560px}.verdict b{font-weight:500}
 
-.promise li{padding:14px 0;border-top:1px solid var(--line)}.promise li:last-child{border-bottom:1px solid var(--line)}
+.fine{margin-top:16px}.fine a{color:inherit}.promise li{padding:14px 0;border-top:1px solid var(--line)}.promise li:last-child{border-bottom:1px solid var(--line)}
 .me{border:1px solid var(--ink);padding:28px;display:grid;gap:12px;max-width:560px}.me h2{font-size:clamp(34px,4vw,50px);line-height:1;letter-spacing:-.03em;font-weight:500}
 .me p{font-size:19px;line-height:1.4}.me .tip{border-top:1px solid var(--line);padding-top:14px;color:var(--soft);font-size:17px}
 .msg{background:var(--paper);padding:20px;white-space:pre-line;font-size:16px;overflow-wrap:anywhere}

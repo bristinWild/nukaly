@@ -2,7 +2,7 @@ import HL from './kernel.js';
 import tower from './tower.js';
 import {roles, tools, kinds, plugs, jobs, hows, answers, cards, roleQuestions, types, tips, layers, adders, exampleFounder} from './content.js';
 import {sample, diagnose} from './diagnose.js';
-import {reportHTML, esc, hrs} from './report.js';
+import {reportHTML, esc, hrs, reviewBar} from './report.js';
 import {agentFiles, agentsMd, shortText, agentsHTML} from './agents.js';
 import {freshSheet, sheetHTML, sheetText, editorHTML} from './sheet.js';
 
@@ -94,7 +94,7 @@ function teamSteps() {
   const M = s.me, F = live ? {rules: live.rules} : s.founderDone ? s.founder : exampleFounder, uses = M.tools.length > 0;
   const steps = [
     {next: 'I’m in', intro: true, html: head('Nobody will know it’s you. <span>Not even your boss.</span>', 'Six minutes, mostly tapping. Tell us how you really use AI, and get the busywork off your desk.')
-      + `<ul class="promise"><li>We don’t ask your name or email.</li><li>Your company only gets team totals, never one person’s answers.</li><li>We ask what kind of information you use, never the information itself. Anything you type stays out of the diagnosis unless at least three people say the same.</li><li>Your answers are deleted as soon as the diagnosis is made. Backup copies are gone within a week.</li></ul>`},
+      + `<ul class="promise"><li>We don’t ask your name or email.</li><li>Your company only gets team totals, never one person’s answers.</li><li>We ask what kind of information you use, never the information itself. Anything you type stays out of the diagnosis unless at least three people say the same.</li><li>Your answers are deleted as soon as the diagnosis is made. Backup copies are gone within a week.</li></ul><p class="fine"><a href="https://getnukaly.com/privacy.html" target="_blank" rel="noopener">How we handle your answers</a></p>`},
     {ok: !!M.role, html: head('What kind of work do you do?') + open('role', roles, [M.role])},
     {next: uses || M.draft.trim() ? '' : 'I don’t use any', html: head('Which AI tools did you use for work last month?', 'Tap all of them, even the ones you’re not sure are allowed.') + open('tool', tools.map((t) => [t, t]), M.tools)},
   ];
@@ -361,9 +361,8 @@ async function send() {
   } catch (e) { live.busy = false; live.problem = e.message; draw(false); }
 }
 async function review(v, el) {
-  try { const {state} = await api(`review/${token}`, {action: v}); $('#check').textContent = reviewLine(state); } catch (e) { say(el, e.message); }
+  try { const {state} = await api(`review/${token}`, {action: v}); Object.assign(live, {state, auto: 0}); $('#review').innerHTML = reviewBar(live); } catch (e) { say(el, e.message); }
 }
-const reviewLine = (state) => ({waiting: 'Not sent yet.', held: 'On hold. It won’t go out until you send it.', sent: 'Sent to the founder.'})[state];
 async function boot() {
   document.body.dataset.live = part;
   $('nav').remove();
@@ -386,7 +385,7 @@ async function boot() {
     } else {
       Object.assign(live, await api(`review/${token}`));
       s.view = 'diagnosis';
-      report.insertAdjacentHTML('beforebegin', `<div class="check"><p><b>${esc(live.report.company)}</b>. ${esc(live.who)}. ${live.auto ? `Goes out by itself at ${new Date(live.auto).toLocaleString([], {weekday: 'short', hour: '2-digit', minute: '2-digit'})} unless you hold it.` : ''} <span id="check" role="status">${reviewLine(live.state)}</span></p><div class="act"><button class="go" type="button" data-act="review" data-v="send">Send to the founder</button><button type="button" data-act="review" data-v="hold">Hold it</button><span class="say" role="status"></span></div></div>`);
+      report.insertAdjacentHTML('beforebegin', `<div class="check" id="review">${reviewBar(live)}</div>`);
     }
   } catch (e) { live.screen = e.message === 'gone' ? head(...goneText) : head('We can’t open this right now. <span>Please try again.</span>', esc(e.message)); }
   draw(true);

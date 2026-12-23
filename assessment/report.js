@@ -39,3 +39,12 @@ export function reportHTML(d, F, o) {
     <li><b>Don’t buy yet<small>Saves money</small></b><span>A specially trained model of your own. At your size, a good open-source model with your own files behind it will do more for less.</span></li></ol>
     <div class="act"><button class="go" type="button" data-act="book" data-v="1">${bookCall}</button>${o.print ? '<button type="button" data-act="print" data-v="all">Print or save the diagnosis</button>' : ''}<span class="say" role="status"></span></div></section>`;
 }
+
+const reviewLine = {waiting: 'Not sent yet.', held: 'On hold. It won’t go out until you send it.', sent: 'Sent to the founder.'};
+/** What Nukaly sees above a diagnosis before it goes out. Offers only what can still be done. */
+export function reviewBar({report, who, state, auto}) {
+  const when = state === 'waiting' && auto ? `Goes out by itself at ${new Date(auto).toLocaleString([], {weekday: 'short', hour: '2-digit', minute: '2-digit'})} unless you hold it. ` : '';
+  const send = '<button class="go" type="button" data-act="review" data-v="send">Send to the founder</button>', hold = '<button type="button" data-act="review" data-v="hold">Hold it</button>';
+  return `<p><b>${esc(report.company)}</b>. ${esc(who)}. ${when}<span id="check" role="status">${reviewLine[state]}</span></p>`
+    + (state === 'sent' ? '' : `<div class="act">${send}${state === 'waiting' ? hold : ''}<span class="say" role="status"></span></div>`);
+}
